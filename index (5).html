@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Vedic Birth Chart Calculator - Mystical Astrology ✨</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cosmic-purple: #6B46C1;
+            --cosmic-gold: #F59E0B;
+            --cosmic-indigo: #4338CA;
+            --cosmic-pink: #EC4899;
+            --cosmic-blue: #3B82F6;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 25%, #334155 50%, #475569 75%, #0F172A 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .cosmic-bg::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 20%, rgba(107, 70, 193, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 60%, rgba(59, 130, 246, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .title-gradient {
+            background: linear-gradient(135deg, var(--cosmic-gold), var(--cosmic-pink), var(--cosmic-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .cosmic-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .cosmic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(107, 70, 193, 0.3);
+        }
+        
+        .cosmic-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .cosmic-input:focus {
+            outline: none;
+            border-color: var(--cosmic-gold);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .cosmic-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .cosmic-button {
+            background: linear-gradient(135deg, var(--cosmic-purple), var(--cosmic-pink));
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cosmic-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cosmic-button:hover::before {
+            left: 100%;
+        }
+        
+        .cosmic-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(107, 70, 193, 0.4);
+        }
+        
+        .planet-icon {
+            display: inline-block;
+            margin-right: 8px;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .cosmic-table {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .cosmic-table th {
+            background: linear-gradient(135deg, var(--cosmic-purple), var(--cosmic-indigo));
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .cosmic-table td {
+            color: rgba(255, 255, 255, 0.9);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .cosmic-table tr:hover {
+            background: rgba(107, 70, 193, 0.1);
+        }
+        
+        .loading {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .mystic-symbol {
+            animation: mysticalGlow 4s ease-in-out infinite;
+        }
+        
+        @keyframes mysticalGlow {
+            0%, 100% { text-shadow: 0 0 10px var(--cosmic-gold); }
+            50% { text-shadow: 0 0 20px var(--cosmic-pink), 0 0 30px var(--cosmic-purple); }
+        }
+        
+        @media (max-width: 768px) {
+            .cosmic-table {
+                font-size: 0.875rem;
+            }
+            
+            .cosmic-table th,
+            .cosmic-table td {
+                padding: 8px 4px;
+            }
+        }
+        
+        .insights-card {
+            background: linear-gradient(135deg, rgba(107, 70, 193, 0.2), rgba(236, 72, 153, 0.2));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .planet-row {
+            transition: all 0.3s ease;
+        }
+        
+        .planet-row:hover {
+            background: linear-gradient(90deg, rgba(107, 70, 193, 0.1), rgba(236, 72, 153, 0.1));
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="cosmic-bg">
+    <div class="stars" id="stars"></div>
+    
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold title-gradient mb-4">
+                <i class="fas fa-star mystic-symbol mr-4"></i>
+                Vedic Birth Chart Calculator
+                <i class="fas fa-moon mystic-symbol ml-4"></i>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl">
+                Discover the cosmic blueprint of your soul through ancient Vedic wisdom
+            </p>
+        </div>
+
+        <!-- Input Form -->
+        <div class="cosmic-card rounded-2xl p-6 md:p-8 mb-8">
+            <h2 class="text-2xl md:text-3xl font-semibold text-white mb-6 text-center">
+                <i class="fas fa-calendar-alt text-yellow-400 mr-3"></i>
+                Birth Information
+            </h2>
+            
+            <form id="birthForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label for="birthDate" class="block text-sm font-medium text-gray-300">
+                        <i class="fas fa-calendar text-purple-400 mr-2"></i>Birth Date
+                    </label>
+                    <input type="date" id="birthDate" value="2003-02-05" 
+                           class="cosmic-input w-full px-4 py-3 rounded-lg text-white">
+                </div>
+                
+                <div class="space-y-2">
+                    <label for="birthTime" class="block text-sm font-medium text-gray-300">
+                        <i class="fas fa-clock text-blue-400 mr-2"></i>Birth Time (24-hour format)
+                    </label>
+                    <input type="time" id="birthTime" value="22:55" 
+                           class="cosmic-input w-full px-4 py-3 rounded-lg text-white">
+                </div>
+                
+                <div class="space-y-2">
+                    <label for="lat" class="block text-sm font-medium text-gray-300">
+                        <i class="fas fa-map-marker-alt text-green-400 mr-2"></i>Latitude
+                    </label>
+                    <input type="number" id="lat" step="0.01" value="28.25" placeholder="e.g., 28.25"
+                           class="cosmic-input w-full px-4 py-3 rounded-lg text-white">
+                </div>
+                
+                <div class="space-y-2">
+                    <label for="lon" class="block text-sm font-medium text-gray-300">
+                        <i class="fas fa-compass text-orange-400 mr-2"></i>Longitude
+                    </label>
+                    <input type="number" id="lon" step="0.01" value="77.19" placeholder="e.g., 77.19"
+                           class="cosmic-input w-full px-4 py-3 rounded-lg text-white">
+                </div>
+                
+                <div class="space-y-2 md:col-span-2">
+                    <label for="tzOffset" class="block text-sm font-medium text-gray-300">
+                        <i class="fas fa-globe text-indigo-400 mr-2"></i>Timezone Offset (hours from UTC)
+                    </label>
+                    <input type="number" id="tzOffset" step="0.5" value="5.5" placeholder="e.g., 5.5 for IST"
+                           class="cosmic-input w-full px-4 py-3 rounded-lg text-white">
+                </div>
+                
+                <div class="md:col-span-2">
+                    <button type="button" onclick="calculateChart()" 
+                            class="cosmic-button w-full py-4 px-8 rounded-xl text-white font-semibold text-lg shadow-lg">
+                        <i class="fas fa-magic mr-3"></i>
+                        Calculate Your Cosmic Chart
+                        <i class="fas fa-sparkles ml-3"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Table -->
+        <div class="cosmic-card rounded-2xl p-6 md:p-8 mb-8">
+            <h2 class="text-2xl md:text-3xl font-semibold text-white mb-6 text-center">
+                <i class="fas fa-chart-line text-yellow-400 mr-3"></i>
+                Your Celestial Blueprint
+            </h2>
+            
+            <div class="overflow-x-auto">
+                <table id="chartTable" class="cosmic-table w-full">
+                    <thead>
+                        <tr>
+                            <th class="px-4 py-3 text-center">Planet</th>
+                            <th class="px-4 py-3 text-center">Sign</th>
+                            <th class="px-4 py-3 text-center">Degree</th>
+                            <th class="px-4 py-3 text-center">Nakshatra</th>
+                            <th class="px-4 py-3 text-center">Pada</th>
+                            <th class="px-4 py-3 text-center">Yoga</th>
+                        </tr>
+                    </thead>
+                    <tbody id="chartBody">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Astrological Insights -->
+        <div id="insights" class="insights-card rounded-2xl p-6 md:p-8" style="display: none;">
+            <h2 class="text-2xl md:text-3xl font-semibold text-white mb-6 text-center">
+                <i class="fas fa-eye text-purple-400 mr-3"></i>
+                Your Astrological Insights
+                <i class="fas fa-crystal-ball text-pink-400 ml-3"></i>
+            </h2>
+            <div class="bg-black bg-opacity-20 rounded-xl p-6">
+                <p id="prediction" class="text-gray-200 leading-relaxed text-lg"></p>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // Create animated stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 100;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Initialize stars
+        createStars();
+
+        // Excel data handling functions
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        
+        function filledCell(cell) {
+            return cell !== '' && cell != null;
+        }
+        
+        function loadFileData(filename) {
+            if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+                try {
+                    var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                    var firstSheetName = workbook.SheetNames[0];
+                    var worksheet = workbook.Sheets[firstSheetName];
+                    var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                    var filteredData = jsonData.filter(row => row.some(filledCell));
+                    var headerRowIndex = filteredData.findIndex((row, index) =>
+                        row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                    );
+                    if (headerRowIndex === -1 || headerRowIndex > 25) {
+                        headerRowIndex = 0;
+                    }
+                    var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex));
+                    csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                    return csv;
+                } catch (e) {
+                    console.error(e);
+                    return "";
+                }
+            }
+            return gk_fileData[filename] || "";
+        }
+
+        // Yoga predictions
+        const yogaPredictions = {
+            'Vishkambha': 'The one who is punished by everyone and also who is working for others and not gelling along with others. They don\'t have good relations with anyone in the family.',
+            'Priti': 'Preservers the joy and love, you will have a lot of connections around everywhere, no one will give respect at home but people outside will give them respect. He will not be able to serve the people of the house. They have a lot of luxuries and these will only be used by others. If you will make friends then they won\'t help you.',
+            'Ayushman': 'Doctors, healers and trainers also seen from this chart where they make the life increasing substances. The first child of the house will have issues and due to which they will have knowledge of the medicines.',
+            'Saubhagya': 'Extremely skilled people lots of practical traits they will be having, wonderful advisers and strategist. Miser people, they will work and get skilled over the time.',
+            'Shobhana': 'Whenever they go to others they will brighten up the situation and people will have unexpected rise in life and they will be the one who will be loved by the teachers that they are my students. Too much and unexpected rise. Never reply for your criticism and they are one man army. They will have sexuality and married life issues will be there.',
+            'Atiganda': 'Extremely on a joint state, wherever they put their hands they will finish the work either they destroy it or they will make it the best but no mid point. The legacy will finish with them because no one is going to take their name afterwards. Make some Anath Ashram so people will remember you for long.',
+            'Sukarma': 'Doing the dharam and karma they will have connections with everyone but doing the dharma only to the limited point. They will do the sacrifice of others to save themselves and they have to leave home and have anxiety issues. Never to take open stands , second wife and wine will be the two things with them.',
+            'Dhriti': 'Extremely patience and they will let you do the mistake till the end of the time, resourceful , they can be good for you as a wajir and they will take the decisions to uplift you in all such circumstances. (Let others do the mistake and wait and watch patiently) They can be stalkers. Good for detectives.',
+            'Shula': 'They are the people who will be cheated by the most trusted and inner ones that is why the pain is unexplainable, they will be in pain always, confrontation energy, stomach related issues gall bladder issues, also having psychological issues every time. They are brilliant people and they will loose battles because of emotions.',
+            'Ganda': 'killing of all near and dear ones no attachment with anyone , they can pick up the shoe for anyone and see that they were taking advantage of that. Very good with economics and also having issues of multiple marriages. They have been used so much by the near & dear ones that they are dried up emotions they are subject to too much pain, they should not think that family members are going to help them they can seek emotion outside but no family will help.',
+            'Vriddhi': 'The day they are born people will rise in the family and they grow slowly and the outcome they will receive will be at the end of the life. They will keep doing something to increase the positions in life. Opportunist, having issues with marriage life.',
+            'Dhruva': 'These people will become reference for everyone , whatever is done will become a benchmark for others and they will be given reference, they will show path to others , they are the flag bearers but they have to leave the city they have to break the myths and dogmas of the community and they will be known. Lateral thinking is what is involved. They will be lonely from the family but then no support as such from the family. They are only reference they will not help as such.',
+            'Vyaghata': 'Beating, cruel and off the record work, they are good for fights and the end result is fight and things will be destructive. Put them into the military or something there is war fare and psychological war and game plan to destroy someone is the perfect. Very strong headed they are creating it for others, put them into the judo or karate or something.',
+            'Harshana': 'They think they are entitled for something and they will do this work and they will not give the money to anyone when they will see that they are going to get the ancestral property they will not get it. The moment you will think that you will get it at that time only you won\'t and thus it will lead to problems only because your forefathers did overuse it and so now you won\'t get it. They will be having fake character assassination and always facing blames.',
+            'Vajra': 'Too much of sacrifice then this person will be born, sacrifice will be the theme of the life, zero emotions or controlled emotion they will be having good body capable of taking good decision and they will be able to do sacrifice they don\'t want to lose. No emotions at all in anything so they will not be having any emotions.',
+            'Siddhi': 'Controller of senses , so we wish to control your senses and it seems that they will try to improve themselves physically and metaphysically , one of the five senses will get troubled. When one sense will be sacrificed, they will start to rise in life. Emergency & miracles are very common in them. Go out of the house and you will flourish.',
+            'Vyatipata': 'Calamity , argumentative hurtful the charts which have spoiled all in one go, they have the problem of ego and they want to take revenge. They see huge downfall due to their ego.',
+            'Variyan': 'Rich, knowledgeable , highly prosperous the house is very important for them they are making such house for others , they are very influential , sexual issues persists with them that is the curse. Issues with brother and married life. People loot them for their money.',
+            'Parigha': 'Psychological limitations which ties you up, example they think that they are only worth this much. Psychological drainage is there. They have pre conceived notions that is the only thing. Not the very supportive wife. The first girl they will see they will get married fear mentality they have.',
+            'Shiva': 'Mast Maula the happiest thing they want in life is peace. Life will be okay with them highly grateful person. They have some huge problem in the marriage gets accident before marriage or something difficult happens. People will try to hurt them and they will get the bad results themselves. If you are trying to be cunning with them, they will get it back to you and you will suffer.',
+            'Siddha': 'The work will be completed and the success will be there, loose clothes they wear, if they get something that is good; if they don\'t that is also good, works undertaken will be completed, highly generous no proper positions and no goal orientation and they don\'t put efforts at all.',
+            'Sadhya': 'They work under pressure , they are goal oriented . achievements is all what they seek they are short of time always in head.',
+            'Shubha': 'Bringing new era in the family, they have some difficult family background , they are seeking something always to do auspicious, they won\'t enter the new things they are playing everything safe in life. No risk at all.',
+            'Shukla': 'Good for business, when gets married the brightness of this person over shadows the others and that creates a problem. He marries a wrong person. Heroic profession.',
+            'Brahma': 'Innovation, rule book person they go away from home and they work too much that and gets busy that the partners are working for them and they will just sit and do the things which they are skilled at others will do for them all their work, extremely talented , highly innovative things and creative. Others are communicative for you. Unidirectional.',
+            'Indra': 'Jack of all traits , manger type of a chart they can also sacrifice anyone for themselves, they are also made fools a lot of time due to their emotions so they are dried with emotions. Work cunningly. You wanna throw someone out.',
+            'Vaidhriti': 'Peace keepers , meditators, tale bearers. Deep truths can come out. They will make a lot of stories about anything.'
+        };
+
+        // Planet icons mapping
+        const planetIcons = {
+            'Lag': 'fas fa-home',
+            'Sun': 'fas fa-sun',
+            'Mon': 'fas fa-moon',
+            'Mar': 'fas fa-mars',
+            'Mer': 'fas fa-mercury',
+            'Jup': 'fas fa-globe',
+            'Ven': 'fas fa-venus',
+            'Sat': 'fas fa-ring',
+            'Rah': 'fas fa-dragon',
+            'Ket': 'fas fa-comet',
+            'Ura': 'fas fa-planet-uranus',
+            'Nep': 'fas fa-water'
+        };
+
+        // Mathematical utility functions
+        function degToRad(deg) { return deg * Math.PI / 180.0; }
+        function radToDeg(rad) { return rad * 180.0 / Math.PI; }
+        function normalizeDeg(deg) { deg = deg % 360; if (deg < 0) deg += 360; return deg; }
+        function capitalize(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
+
+        function getJulianDay(year, month, day, utHours) {
+            if (month <= 2) { year -= 1; month += 12; }
+            const a = Math.floor(year / 100); const b = Math.floor(a / 4);
+            const c = 2 - a + b; const e = Math.floor(365.25 * (year + 4716));
+            const f = Math.floor(30.6001 * (month + 1));
+            return c + day + e + f - 1524.5 + utHours / 24.0;
+        }
+
+        function getLahiriAyanamsa(jd, year) {
+            const t = (jd - 2451545.0) / 36525.0;
+            return 22.460833 + 0.0138889 * (year - 1900);
+        }
+
+        function getObliquity(jd) {
+            const t = (jd - 2451545.0) / 36525.0;
+            return 23 + 26/60 + 21.448/3600 + (-46.815 * t - 0.00059 * t**2 + 0.001813 * t**3)/3600;
+        }
+
+        const planetEccentricities = {
+            'sun': 0.01671, 'mercury': 0.20563, 'venus': 0.00677, 'mars': 0.0934,
+            'jupiter': 0.0485, 'saturn': 0.0555, 'uranus': 0.0464, 'neptune': 0.0095,
+            'moon': 0.0549
+        };
+
+        function getPlanetLon(jd, planet) {
+            const t = (jd - 2451545.0) / 36525.0;
+            let L, M, e = planetEccentricities[planet] || 0.0;
+            if (planet === 'sun') {
+                L = 280.46646 + 36000.76983 * t + 0.0003032 * t**2;
+                M = 357.52911 + 35999.05029 * t - 0.0001537 * t**2;
+            } else if (planet === 'moon') {
+                const T = (jd - 2451545.0) / 36525.0;
+                L = 218.3165 + 481267.8813 * T - 0.0015786 * T**2 + 1.34e-5 * T**3;
+                M = 134.9634 + 477198.8676 * T + 0.008997 * T**2 + 1.44e-5 * T**3;
+                const D = 297.8502 + 445267.1115 * T - 0.0018819 * T**2 + 1.1e-5 * T**3;
+                const F = 93.2719 + 483202.0175 * T - 0.0036825 * T**2 + 1.32e-5 * T**3;
+                const M_sun = 357.5291 + 35999.0503 * T - 0.0001559 * T**2 - 4.8e-7 * T**3;
+                L += 1.274 * Math.sin(degToRad(2 * (D - M_sun)))
+                   + 0.658 * Math.sin(degToRad(2 * (D)))
+                   + 0.186 * Math.sin(degToRad(M_sun))
+                   - 0.059 * Math.sin(degToRad(2 * F - 2 * D));
+                M = normalizeDeg(M);
+            } else if (planet === 'mercury') {
+                L = 252.250906 + 149474.0722491 * t + 0.00030350 * t**2;
+                M = 356.352856 + 149472.67411175 * t - 0.0001537 * t**2;
+            } else if (planet === 'venus') {
+                L = 181.979801 + 58519.2130302 * t + 0.00031014 * t**2;
+                M = 48.339618 + 58517.8156760 * t + 0.00017210 * t**2;
+            } else if (planet === 'mars') {
+                L = 355.433000 + 19141.6964746 * t + 0.00031014 * t**2;
+                M = 19.412480 + 19139.4819985 * t + 0.00017210 * t**2;
+            } else if (planet === 'jupiter') {
+                L = 34.351484 + 3036.3027889 * t + 0.00022374 * t**2;
+                M = 20.020147 + 3034.9056746 * t - 0.00022374 * t**2;
+            } else if (planet === 'saturn') {
+                L = 50.077444 + 1223.5079590 * t + 0.00021014 * t**2;
+                M = 316.798939 + 1222.1138488 * t + 0.00021014 * t**2;
+            } else if (planet === 'uranus') {
+                L = 314.055005 + 429.8640561 * t + 0.00030390 * t**2;
+                M = 74.781598 + 429.2120029 * t + 0.00030390 * t**2;
+            } else if (planet === 'neptune') {
+                L = 304.348665 + 219.8833092 * t + 0.00030882 * t**2;
+                M = 256.225004 + 218.4639130 * t + 0.00030882 * t**2;
+            } else if (planet === 'rahu') {
+                const d = jd - 2451545.0;
+                return normalizeDeg(125.04452 - 0.05295377 * d);
+            } else if (planet === 'ketu') {
+                return normalizeDeg(getPlanetLon(jd, 'rahu') + 180);
+            }
+            M = normalizeDeg(M); L = normalizeDeg(L);
+            const peri = normalizeDeg(L - M); let M_rad = degToRad(M);
+            let E = M_rad; for (let i = 0; i < 10; i++) E = M_rad + e * Math.sin(E);
+            let v = 2 * Math.atan(Math.sqrt((1 + e) / (1 - e)) * Math.tan(E / 2));
+            return normalizeDeg(peri + radToDeg(v));
+        }
+
+        function getAscendant(jd, lat, lon) {
+            const t = (jd - 2451545.0) / 36525.0;
+            const gmst = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * t**2 - t**3 / 38710000;
+            const lst = normalizeDeg(gmst + lon); const e = getObliquity(jd);
+            const sin_e = Math.sin(degToRad(e)); const cos_e = Math.cos(degToRad(e));
+            const tan_lat = Math.tan(degToRad(lat)); const sin_lst = Math.sin(degToRad(lst));
+            const cos_lst = Math.cos(degToRad(lst)); let x = sin_lst * cos_e + tan_lat * sin_e;
+            let y = -cos_lst; let asc = radToDeg(Math.atan2(y, x)); asc = normalizeDeg(asc);
+            if (asc < 180) asc += 180; else asc -= 180; return normalizeDeg(asc);
+        }
+
+        const signs = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+        const signAbbrev = ['Ari', 'Tau', 'Gem', 'Can', 'Leo', 'Vir', 'Lib', 'Sco', 'Sag', 'Cap', 'Aqu', 'Pis'];
+        const nakNames = ['Ashw', 'Bhar', 'Krit', 'Rohi', 'Mrig', 'Ardr', 'Punr', 'Push', 'Ashl', 'Magh', 'PPha', 'UPha', 'Hast', 'Chit', 'Swat', 'Vish', 'Anur', 'Jyes', 'Mool', 'PSha', 'USha', 'Shra', 'Dhan', 'Shat', 'PBha', 'UBha', 'Reva'];
+        const yogaNames = ['Vishkambha', 'Priti', 'Ayushman', 'Saubhagya', 'Shobhana', 'Atiganda', 'Sukarma', 'Dhriti', 'Shula', 'Ganda', 'Vriddhi', 'Dhruva', 'Vyaghata', 'Harshana', 'Vajra', 'Siddhi', 'Vyatipata', 'Variyan', 'Parigha', 'Shiva', 'Siddha', 'Sadhya', 'Shubha', 'Shukla', 'Brahma', 'Indra', 'Vaidhriti'];
+
+        function getSignDeg(lon) { 
+            const signIndex = Math.floor(lon / 30); 
+            const deg = lon % 30;
+            const min_sec = (deg - Math.floor(deg)) * 60; 
+            const min_ = Math.floor(min_sec);
+            const sec = Math.floor((min_sec - min_) * 60); 
+            const degStr = `${Math.floor(deg)}°${min_.toString().padStart(2, '0')}'${sec.toString().padStart(2, '0')}"`;
+            return [signAbbrev[signIndex], degStr]; 
+        }
+
+        function getNakPada(lon) { 
+            const nakIndex = Math.floor(lon / (360 / 27));
+            const nakDeg = lon % (360 / 27); 
+            const pada = Math.floor(nakDeg / (360 / 108)) + 1;
+            return [nakNames[nakIndex], pada]; 
+        }
+
+        function getYoga(jd, ayan) {
+            const sunLon = getPlanetLon(jd, 'sun');
+            const moonLon = getPlanetLon(jd, 'moon');
+            const yogaLon = normalizeDeg(sunLon + moonLon - 2 * ayan);
+            const yogaIndex = Math.floor(yogaLon / (360 / 27));
+            return yogaNames[yogaIndex];
+        }
+
+        function isRetrograde(jd, planet) { 
+            if (planet === 'rahu' || planet === 'ketu') return true;
+            const lon1 = getPlanetLon(jd, planet); 
+            const lon2 = getPlanetLon(jd + 0.1, planet);
+            return lon2 < lon1; 
+        }
+
+        function calculateChart() {
+            console.log("Starting calculateChart...");
+            
+            // Add loading animation
+            const button = document.querySelector('.cosmic-button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Calculating...';
+            button.disabled = true;
+            
+            const birthDate = document.getElementById('birthDate').value;
+            const birthTime = document.getElementById('birthTime').value;
+            const lat = parseFloat(document.getElementById('lat').value);
+            const lon = parseFloat(document.getElementById('lon').value);
+            const tzOffset = parseFloat(document.getElementById('tzOffset').value);
+
+            if (!birthDate || !birthTime || isNaN(lat) || isNaN(lon) || isNaN(tzOffset)) {
+                console.error("Invalid input values:", { birthDate, birthTime, lat, lon, tzOffset });
+                alert("Please fill in all fields correctly.");
+                button.innerHTML = originalText;
+                button.disabled = false;
+                return;
+            }
+
+            const [year, month, day] = birthDate.split('-').map(Number);
+            const [hour, minute] = birthTime.split(':').map(Number);
+            const utHours = hour + minute / 60.0 - tzOffset;
+            const jd = getJulianDay(year, month, day, utHours);
+            console.log("Julian Day:", jd);
+
+            const ayan = getLahiriAyanamsa(jd, year);
+            console.log("Ayanamsa:", ayan);
+
+            const yoga = getYoga(jd, ayan);
+            console.log("Yoga:", yoga);
+
+            const planets = ['sun', 'moon', 'mars', 'mercury', 'venus', 'jupiter', 'saturn', 'rahu', 'ketu', 'uranus', 'neptune'];
+            const placements = {}; 
+            planets.forEach(p => {
+                const tropLon = getPlanetLon(jd, p);
+                placements[p] = normalizeDeg(tropLon - ayan);
+                console.log(`Planet ${p} longitude:`, placements[p]);
+            });
+            const ascTrop = getAscendant(jd, lat, lon);
+            placements['ascendant'] = normalizeDeg(ascTrop - ayan);
+            console.log("Ascendant longitude:", placements['ascendant']);
+
+            const displayNames = {
+                'ascendant': 'Lag', 'sun': 'Sun', 'moon': 'Mon', 'mars': 'Mar', 'mercury': 'Mer',
+                'jupiter': 'Jup', 'venus': 'Ven', 'saturn': 'Sat', 'rahu': 'Rah', 'ketu': 'Ket',
+                'uranus': 'Ura', 'neptune': 'Nep'
+            };
+
+            const chartBody = document.getElementById('chartBody');
+            console.log("Clearing table rows...");
+            chartBody.innerHTML = '';
+
+            // Add ascendant row
+            console.log("Adding ascendant row...");
+            let ascLon = placements['ascendant']; 
+            let [sign, degStr] = getSignDeg(ascLon);
+            let [nak, pada] = getNakPada(ascLon); 
+            let row = document.createElement('tr');
+            row.className = 'planet-row';
+            row.innerHTML = `
+                <td class="px-4 py-3 text-center font-semibold">
+                    <i class="${planetIcons['Lag']} planet-icon text-yellow-400"></i>
+                    ${displayNames['ascendant']}
+                </td>
+                <td class="px-4 py-3 text-center">${sign}</td>
+                <td class="px-4 py-3 text-center font-mono">${degStr}</td>
+                <td class="px-4 py-3 text-center">${nak}</td>
+                <td class="px-4 py-3 text-center">${pada}</td>
+                <td class="px-4 py-3 text-center font-semibold text-purple-300">${yoga}</td>
+            `;
+            chartBody.appendChild(row);
+
+            console.log("Adding planet rows...");
+            planets.forEach(p => { 
+                let lon = placements[p]; 
+                let [sign, degStr] = getSignDeg(lon);
+                let [nak, pada] = getNakPada(lon); 
+                let retro = isRetrograde(jd, p) ? ' <span class="text-red-400">(R)</span>' : '';
+                row = document.createElement('tr');
+                row.className = 'planet-row';
+                const planetName = displayNames[p];
+                const iconClass = planetIcons[planetName] || 'fas fa-circle';
+                row.innerHTML = `
+                    <td class="px-4 py-3 text-center font-semibold">
+                        <i class="${iconClass} planet-icon text-blue-400"></i>
+                        ${planetName}${retro}
+                    </td>
+                    <td class="px-4 py-3 text-center">${sign}</td>
+                    <td class="px-4 py-3 text-center font-mono">${degStr}</td>
+                    <td class="px-4 py-3 text-center">${nak}</td>
+                    <td class="px-4 py-3 text-center">${pada}</td>
+                    <td class="px-4 py-3 text-center">-</td>
+                `;
+                chartBody.appendChild(row);
+            });
+
+            console.log("Displaying astrological insights...");
+            const predictionText = yogaPredictions[yoga] || "No insights available for this configuration.";
+            document.getElementById('prediction').textContent = predictionText;
+            document.getElementById('insights').style.display = 'block';
+
+            // Restore button
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 1000);
+
+            console.log("Chart calculation complete.");
+        }
+
+        // Auto-calculate on page load
+        window.addEventListener('load', function() {
+            setTimeout(calculateChart, 500);
+        });
+    </script>
+</body>
+</html>
